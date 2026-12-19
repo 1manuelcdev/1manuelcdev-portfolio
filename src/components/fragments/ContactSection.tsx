@@ -12,15 +12,17 @@ export function ContactSection({ content }: Props) {
   ].filter((item): item is typeof item & { href: string } => Boolean(item.href?.trim()));
 
   return (
-    <section className="contact-section" id="contact-section" tabIndex={-1}>
-      <div className="section-heading">
-        <h2>Contato</h2>
-      </div>
-      <p className="contact-copy">
+    <section
+      className="flex flex-col gap-8 py-12 max-[600px]:gap-6 max-[600px]:py-9"
+      id="contact-section"
+      tabIndex={-1}
+    >
+      <h2 className="text-2xl font-[550] tracking-[-.45px] text-white">Contato</h2>
+      <p className="max-w-[708px] text-base leading-[1.7] text-foreground">
         Estou disponível para construir experiências digitais modernas e escaláveis. Se você tem um
         projeto, uma oportunidade ou um desafio técnico, entre em contato.
       </p>
-      <div className="contact-list">
+      <div className="grid grid-cols-3 gap-5 max-[600px]:grid-cols-1">
         {links.map(({ label, href, Icon }) => {
           let displayUrl = href;
           try {
@@ -32,18 +34,18 @@ export function ContactSection({ content }: Props) {
 
           return (
             <Link
-              className="surface-card contact-card"
+              className="flex min-h-22 min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-5 text-card-foreground transition duration-200 hover:border-[#4e5a9c] hover:bg-[#1d1d22] motion-safe:hover:-translate-y-0.5 max-[600px]:min-h-20"
               href={href}
               key={label}
               target="_blank"
               rel="noreferrer"
             >
-              <span className="contact-icon">
+              <span className="grid size-6 shrink-0 place-items-center text-[22px] text-[#6d73ff]">
                 <Icon aria-hidden="true" />
               </span>
-              <span className="contact-details">
-                <span className="contact-label">{label}</span>
-                <span className="contact-value">{displayUrl}</span>
+              <span className="flex min-w-0 flex-col gap-1">
+                <span className="text-xs tracking-[.45px] text-[#858bac] uppercase">{label}</span>
+                <span className="text-sm font-medium wrap-anywhere">{displayUrl}</span>
               </span>
             </Link>
           );

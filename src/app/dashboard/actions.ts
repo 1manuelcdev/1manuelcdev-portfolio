@@ -9,6 +9,7 @@ import {
   type DashboardMutation,
 } from "@/instrumentation";
 import { createClient } from "@/lib/supabase/server";
+import { experienceImagesSchema } from "@/lib/experience-images";
 import { getFeatureFlags } from "@/lib/supabase/services/feature-flags";
 import {
   getHeroContent,
@@ -96,8 +97,10 @@ export async function fetchExperiences() {
 
 export async function addExperience(exp: Omit<Experience, "id">): Promise<Experience> {
   const supabase = await createClient();
+  if (exp.images !== undefined) exp = { ...exp, images: experienceImagesSchema.parse(exp.images) };
   const created = await createExperience(exp, supabase);
   revalidatePath("/dashboard");
+  revalidatePath("/");
   return created;
 }
 
@@ -106,8 +109,10 @@ export async function editExperience(
   exp: Partial<Omit<Experience, "id">>,
 ) {
   const supabase = await createClient();
+  if (exp.images !== undefined) exp = { ...exp, images: experienceImagesSchema.parse(exp.images) };
   await updateExperience(id, exp, supabase);
   revalidatePath("/dashboard");
+  revalidatePath("/");
 }
 
 export async function removeExperience(id: string) {

@@ -1,38 +1,58 @@
 import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { HeroContent as HeroContentType } from "@/lib/supabase/services/hero";
 
-type Props = { content: HeroContentType };
+type Props = { content: HeroContentType; showProjects: boolean };
 
-export function HeroContent({ content }: Props) {
+const action = `inline-flex min-h-12 items-center justify-center gap-2 rounded-[.875rem] px-[1.125rem]
+  text-[.9375rem] transition duration-200 motion-safe:hover:-translate-y-px
+  focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring max-[600px]:w-full`;
+const primaryAction = "bg-primary text-primary-foreground hover:bg-[#4262ff]";
+
+export function HeroContent({ content, showProjects }: Props) {
   return (
-    <div className="hero-copy">
-      <div className="hero-intro">
-        <p className="eyebrow">Olá, sou o</p>
-        <h1>{content.title || "Manuel Carlos"}</h1>
-        <p className="hero-role">Desenvolvedor Fullstack</p>
-        <p className="hero-description">
+    <div className="flex w-full max-w-152 flex-col items-start gap-6.5 max-[600px]:gap-5">
+      <div className="flex flex-col gap-2">
+        <p className="text-base text-muted-foreground">Olá, sou o</p>
+        <h1 className="text-[clamp(2.25rem,6vw,4rem)] leading-[1.02] font-[550] tracking-[-.065em] text-balance wrap-anywhere text-foreground">
+          {content.title || "Manuel Carlos"}
+        </h1>
+        <p className="text-[clamp(1rem,2vw,1.25rem)] text-muted-foreground">
+          Desenvolvedor Fullstack
+        </p>
+        <p className="mt-2 max-w-[56ch] text-[clamp(1rem,1.5vw,1.125rem)] leading-[1.55] text-pretty text-foreground">
           {content.description ||
             "Construo experiências digitais que unem engenharia, performance e experiência do usuário, com React, Next.js e NestJS."}
         </p>
       </div>
-      <div className="hero-actions">
-        <Link href="#projects-section" className="button button-primary">
-          Ver projetos <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+      <div className="flex flex-wrap items-center gap-3 max-[600px]:w-full">
+        {showProjects && (
+          <Link href="#projects-section" className={cn(action, primaryAction)}>
+            Ver projetos <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        )}
         <Link
           href="#contact-section"
-          className="button button-outline"
+          className={cn(
+            action,
+            showProjects
+              ? "border border-border bg-background text-foreground hover:border-accent"
+              : primaryAction,
+          )}
         >
           <MessageCircle size={16} aria-hidden="true" /> Contate-me
         </Link>
       </div>
-      <div className="hero-meta">
-        <span className="availability">
-          <i className="animate-pulse" />
+      <div className="flex flex-wrap items-center gap-x-4.5 gap-y-2 text-sm">
+        <span className="inline-flex items-center justify-center gap-2 text-emerald-400">
+          <span
+            className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d39966] motion-safe:animate-pulse"
+            aria-hidden="true"
+          />
           Aberto a novas oportunidades
         </span>
-        <span className="location">
+        <span className="inline-flex items-center justify-center gap-2 text-[#858bac]">
           <MapPin size={16} aria-hidden="true" />
           Brasil, Remoto
         </span>

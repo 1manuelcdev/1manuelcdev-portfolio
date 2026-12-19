@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { experienceImagesSchema } from "@/lib/experience-images";
 
 export const heroSchema = z.object({
   title: z.string().min(1, "Título é obrigatório"),
@@ -26,6 +27,7 @@ export const experienceSchema = z.object({
   company: z.string().min(1, "Empresa é obrigatória"),
   location: z.string().min(1, "Localização é obrigatória"),
   description: z.string().default(""),
+  images: experienceImagesSchema.default([]),
   from_date: z.string().min(1, "Data de início é obrigatória"),
   to_date: z.string().nullable().default(null),
   is_current: z.boolean().default(false),

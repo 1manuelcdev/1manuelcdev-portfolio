@@ -74,6 +74,8 @@ create table if not exists experiences (
   company text not null,
   location text not null,
   description text not null default '',
+  images jsonb not null default '[]'::jsonb
+    check (jsonb_typeof(images) = 'array' and jsonb_array_length(images) <= 4),
   from_date date not null,
   to_date date,
   is_current boolean not null default false,
