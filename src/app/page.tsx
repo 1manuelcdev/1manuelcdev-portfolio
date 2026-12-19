@@ -60,7 +60,7 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen overflow-x-clip">
-      <Header flags={flags} />
+      <Header />
       <main className="mx-auto w-[min(100%_-_64px,1280px)] max-[850px]:w-[min(100%_-_40px,680px)] max-[600px]:w-[min(100%_-_48px,480px)]">
         <SectionReveal>
           <HeroSection showProjects={Boolean(flags.projects)} />
@@ -71,10 +71,10 @@ export default async function Home() {
             id="about-section"
             tabIndex={-1}
           >
-            <h2 className="text-2xl font-[550] tracking-[-.45px] text-white max-[600px]:text-[21px]">
+            <h2 className="text-[22px] font-[550] tracking-[-.5px] text-white max-[600px]:text-[19px]">
               Sobre mim
             </h2>
-            <p className="max-w-[708px] text-base leading-[1.7] text-foreground">
+            <p className="max-w-[708px] text-[15px] leading-[1.75] text-foreground max-[600px]:text-sm">
               Construo experiências digitais que unem engenharia, performance e experiência do
               usuário, com experiência profissional em React, Next.js e NestJS.
             </p>
@@ -82,19 +82,19 @@ export default async function Home() {
               {expertise.map(({ Icon, title, label, description }) => (
                 <article
                   key={title}
-                  className="flex min-w-0 flex-col items-start gap-3 rounded-2xl border border-border bg-card p-5 text-sm leading-[1.6] text-card-foreground"
+                  className="flex min-w-0 flex-col items-start gap-3 rounded-2xl border border-border bg-card p-5 text-[13px] leading-[1.65] text-card-foreground"
                 >
                   <Icon size={28} className="mb-1 text-[#6d73ff]" aria-hidden="true" />
                   <div className="flex w-full items-center justify-between gap-2.5">
-                    <h3 className="text-[15px] font-medium text-white">{title}</h3>
-                    <span className="text-[13px] whitespace-nowrap text-[#c6c6c6]">{label}</span>
+                    <h3 className="text-sm font-medium text-white">{title}</h3>
+                    <span className="text-xs whitespace-nowrap text-[#c6c6c6]">{label}</span>
                   </div>
                   <p>{description}</p>
                 </article>
               ))}
             </div>
             <div
-              className="flex flex-wrap items-center gap-4 text-[13px] text-[#858bac]"
+              className="flex flex-wrap items-center gap-4 text-xs text-[#858bac]"
               id="skills-section"
               tabIndex={-1}
             >

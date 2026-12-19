@@ -16,7 +16,7 @@ const arcTheme = `[--surface:var(--card)] [--surface-muted:var(--muted)] [--text
   [--space-2:.5rem] [--space-3:.75rem] [--leading-body:1.5] [--duration-fast:150ms]
   [--ease-standard:cubic-bezier(.22,1,.36,1)]`;
 const projectCard = `h-full [--radius-panel:1.125rem] [--border-strong:var(--ring)] [--shadow-raised:var(--shadow-md)]
-  [--space-5:clamp(1rem,2vw,1.5rem)] [--text-lg:1.125rem] [--text-sm:.9375rem] [--duration-standard:200ms] [--duration-instant:100ms]
+  [--space-5:clamp(1rem,2vw,1.5rem)] [--text-lg:1.0625rem] [--text-sm:.875rem] [--duration-standard:200ms] [--duration-instant:100ms]
   [&_[data-slot=arc-card-zoom]]:relative [&_[data-slot=arc-card-zoom]]:h-full
   [&_[data-slot=arc-card-content]]:grid [&_[data-slot=arc-card-content]]:grid-cols-[minmax(0,1fr)_auto]
   [&_[data-slot=arc-card-content]]:items-center [&_[data-slot=arc-card-content]]:gap-x-3
@@ -30,7 +30,7 @@ const featuredCard = `flex flex-col justify-end
   [&_[data-slot=arc-card-media]]:after:absolute [&_[data-slot=arc-card-media]]:after:inset-0
   [&_[data-slot=arc-card-media]]:after:bg-[image:linear-gradient(180deg,transparent_40%,rgb(0_0_0/.75)_78%,rgb(0_0_0/.96))]
   [&_[data-slot=arc-card-content]]:relative
-  [&_[data-slot=arc-card-title]]:text-[clamp(1.375rem,3vw,2rem)]! [&_[data-slot=arc-card-title]]:text-white
+  [&_[data-slot=arc-card-title]]:text-[clamp(1.25rem,2.6vw,1.75rem)]! [&_[data-slot=arc-card-title]]:text-white
   [&_[data-slot=arc-card-description]]:col-start-1 [&_[data-slot=arc-card-description]]:text-[#eee]!
   [&_[data-slot=arc-card-footer]]:row-[1/span_2] [&_[data-slot=arc-card-footer]]:self-end`;
 const mobileStack = `[--accent-strong:var(--accent)] [--focus-outline:var(--ring)] [--font-body:inherit]
@@ -143,11 +143,11 @@ export function ProjectsSection({ projects }: Props) {
         <div>
           <h2
             id="projects-heading"
-            className="text-2xl font-[550] tracking-[-.45px] text-white max-[600px]:text-[21px]"
+            className="text-[22px] font-[550] tracking-[-.5px] text-white max-[600px]:text-[19px]"
           >
             Projetos
           </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#858bac]">
+          <p className="mt-2.5 text-[13px] leading-relaxed text-[#858bac]">
             Alguns trabalhos que transformam ideias em experiências digitais.
           </p>
         </div>
@@ -155,7 +155,7 @@ export function ProjectsSection({ projects }: Props) {
           href="https://github.com/1manuelcdev"
           target="_blank"
           rel="noreferrer"
-          className="shrink-0 text-sm text-[#a9b6ff] hover:text-white"
+          className="shrink-0 text-[13px] text-[#a9b6ff] hover:text-white"
         >
           Ver GitHub <span aria-hidden="true">↗</span>
         </Link>

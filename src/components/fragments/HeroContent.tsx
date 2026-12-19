@@ -14,14 +14,14 @@ export function HeroContent({ content, showProjects }: Props) {
   return (
     <div className="flex w-full max-w-152 flex-col items-start gap-6.5 max-[600px]:gap-5">
       <div className="flex flex-col gap-2">
-        <p className="text-base text-muted-foreground">Olá, sou o</p>
-        <h1 className="text-[clamp(2.25rem,6vw,4rem)] leading-[1.02] font-[550] tracking-[-.065em] text-balance wrap-anywhere text-foreground">
+        <p className="text-[15px] text-muted-foreground">Olá, sou o</p>
+        <h1 className="text-[clamp(1.875rem,5.2vw,3.5rem)] leading-[1.04] font-[550] tracking-[-.065em] text-balance wrap-anywhere text-foreground">
           {content.title || "Manuel Carlos"}
         </h1>
-        <p className="text-[clamp(1rem,2vw,1.25rem)] text-muted-foreground">
+        <p className="text-[clamp(.9375rem,1.5vw,1.125rem)] text-muted-foreground">
           Desenvolvedor Fullstack
         </p>
-        <p className="mt-2 max-w-[56ch] text-[clamp(1rem,1.5vw,1.125rem)] leading-[1.55] text-pretty text-foreground">
+        <p className="mt-2 max-w-[56ch] text-[clamp(.9375rem,1.25vw,1.0625rem)] leading-[1.65] text-pretty text-foreground">
           {content.description ||
             "Construo experiências digitais que unem engenharia, performance e experiência do usuário, com React, Next.js e NestJS."}
         </p>
@@ -44,7 +44,7 @@ export function HeroContent({ content, showProjects }: Props) {
           <MessageCircle size={16} aria-hidden="true" /> Contate-me
         </Link>
       </div>
-      <div className="flex flex-wrap items-center gap-x-4.5 gap-y-2 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4.5 gap-y-2 text-[13px]">
         <span className="inline-flex items-center justify-center gap-2 text-emerald-400">
           <span
             className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d39966] motion-safe:animate-pulse"

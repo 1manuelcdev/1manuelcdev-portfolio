@@ -19,7 +19,7 @@ export function ExperienceSection({ experiences }: Props) {
     >
       <h2
         id="experience-heading"
-        className="text-2xl font-[550] tracking-[-.45px] text-white max-[600px]:text-[21px]"
+        className="text-[22px] font-[550] tracking-[-.5px] text-white max-[600px]:text-[19px]"
       >
         Experiência Profissional
       </h2>
@@ -49,10 +49,10 @@ export function ExperienceSection({ experiences }: Props) {
                   before:size-[9px] before:rounded-full before:bg-accent before:ring-4 before:ring-background
                   [@media(max-height:320px)]:relative [@media(max-height:320px)]:top-auto`}
               >
-                <h3 className="m-0 text-lg leading-tight font-semibold text-foreground">
+                <h3 className="m-0 text-[17px] leading-tight font-semibold text-foreground">
                   {exp.company}
                 </h3>
-                <p className="m-0 mt-2 text-sm text-muted-foreground">
+                <p className="m-0 mt-2 text-[13px] text-muted-foreground">
                   <time dateTime={exp.from_date}>{formatExperienceDate(exp.from_date)}</time>
                   {exp.is_current
                     ? " – Presente"
@@ -88,11 +88,11 @@ export function ExperienceSection({ experiences }: Props) {
                   </div>
                 )}
                 <div className="max-w-[68ch] pt-2">
-                  <p className="m-0 text-xl leading-tight font-semibold tracking-tight text-foreground">
+                  <p className="m-0 text-lg leading-tight font-semibold tracking-tight text-foreground max-[600px]:text-base">
                     {exp.title}
                   </p>
                   {exp.description && (
-                    <p className="m-0 mt-4 leading-[1.75] whitespace-pre-line text-muted-foreground">
+                    <p className="m-0 mt-4 text-[15px] leading-[1.75] whitespace-pre-line text-muted-foreground max-[600px]:text-sm">
                       {exp.description}
                     </p>
                   )}

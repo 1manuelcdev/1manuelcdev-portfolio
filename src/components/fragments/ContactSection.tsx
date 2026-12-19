@@ -17,8 +17,10 @@ export function ContactSection({ content }: Props) {
       id="contact-section"
       tabIndex={-1}
     >
-      <h2 className="text-2xl font-[550] tracking-[-.45px] text-white">Contato</h2>
-      <p className="max-w-[708px] text-base leading-[1.7] text-foreground">
+      <h2 className="text-[22px] font-[550] tracking-[-.5px] text-white max-[600px]:text-[19px]">
+        Contato
+      </h2>
+      <p className="max-w-[708px] text-[15px] leading-[1.75] text-foreground max-[600px]:text-sm">
         Estou disponível para construir experiências digitais modernas e escaláveis. Se você tem um
         projeto, uma oportunidade ou um desafio técnico, entre em contato.
       </p>
@@ -45,7 +47,7 @@ export function ContactSection({ content }: Props) {
               </span>
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="text-xs tracking-[.45px] text-[#858bac] uppercase">{label}</span>
-                <span className="text-sm font-medium wrap-anywhere">{displayUrl}</span>
+                <span className="text-[13px] font-medium wrap-anywhere">{displayUrl}</span>
               </span>
             </Link>
           );
