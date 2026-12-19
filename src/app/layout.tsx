@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,11 +18,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt_br" className={`${inter.className} h-full antialiased dark`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${inter.className} h-full antialiased`}>
       <head>
         <link rel="icon" href="/favicon.svg" sizes="any" />
       </head>
-      <body className="max-w-dvw min-h-dvh flex flex-col">{children}</body>
+      <body className="max-w-dvw min-h-dvh flex flex-col">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

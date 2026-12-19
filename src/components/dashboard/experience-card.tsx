@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Image from "next/image";
 import { useForm, Controller } from "react-hook-form";
 import posthog from "posthog-js";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,14 +40,31 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog";
-import { PlusIcon, PencilIcon, TrashIcon, GripVerticalIcon } from "lucide-react";
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  PlusIcon,
+  PencilIcon,
+  TrashIcon,
+  GripVerticalIcon,
+} from "lucide-react";
 import { addExperience, editExperience, removeExperience } from "@/app/dashboard/actions";
+import { maxExperienceImages } from "@/lib/experience-images";
 import { experienceSchema, type ExperienceInput } from "@/lib/schemas/dashboard";
+import { createClient } from "@/lib/supabase/client";
 import type { Experience } from "@/lib/supabase/services/experience";
 
 type Props = {
   experiences: Experience[];
 };
+
+const imageExtensions = new Map([
+  ["image/jpeg", "jpg"],
+  ["image/png", "png"],
+  ["image/webp", "webp"],
+  ["image/avif", "avif"],
+]);
+const maxImageSize = 5 * 1024 * 1024;
 
 function toDisplayDate(iso: string | null): string {
   if (!iso) return "";
@@ -143,6 +161,7 @@ export function ExperienceCard({ experiences: initial }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const isPostHogConfigured =
     Boolean(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) &&
     Boolean(process.env.NEXT_PUBLIC_POSTHOG_HOST);
@@ -162,6 +181,7 @@ export function ExperienceCard({ experiences: initial }: Props) {
       company: "",
       location: "",
       description: "",
+      images: [],
       from_date: "",
       to_date: null,
       is_current: false,
@@ -170,6 +190,8 @@ export function ExperienceCard({ experiences: initial }: Props) {
   });
 
   const watchIsCurrent = watch("is_current");
+  const images = watch("images") ?? [];
+  const isBusy = isUploading || isPending;
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -183,6 +205,7 @@ export function ExperienceCard({ experiences: initial }: Props) {
       company: "",
       location: "",
       description: "",
+      images: [],
       from_date: "",
       to_date: null,
       is_current: false,
@@ -198,6 +221,7 @@ export function ExperienceCard({ experiences: initial }: Props) {
       company: e.company,
       location: e.location,
       description: e.description,
+      images: e.images ?? [],
       from_date: toDisplayDate(e.from_date),
       to_date: toDisplayDate(e.to_date),
       is_current: e.is_current,
@@ -206,12 +230,56 @@ export function ExperienceCard({ experiences: initial }: Props) {
     setOpen(true);
   }
 
+  async function uploadImages(files: File[]) {
+    if (files.length === 0 || isBusy) return;
+    if (images.length + files.length > maxExperienceImages) {
+      toast.error(`Adicione até ${maxExperienceImages} fotos por experiência.`);
+      return;
+    }
+    if (files.some((file) => !imageExtensions.has(file.type) || file.size > maxImageSize)) {
+      toast.error("Escolha fotos JPG, PNG, WebP ou AVIF de até 5 MB cada.");
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      const storage = createClient().storage.from("1manuelcdev-portfolio-media");
+      const uploaded = await Promise.allSettled(
+        files.map(async (file) => {
+          const path = `experiences/${crypto.randomUUID()}.${imageExtensions.get(file.type)}`;
+          const { error } = await storage.upload(path, file);
+          if (error) throw error;
+          const { data } = storage.getPublicUrl(path);
+          return { url: data.publicUrl, alt: "" };
+        }),
+      );
+      const added = uploaded.flatMap((result) =>
+        result.status === "fulfilled" ? [result.value] : [],
+      );
+      setValue("images", [...images, ...added], { shouldDirty: true, shouldValidate: true });
+      if (added.length < files.length) {
+        toast.error(
+          "Algumas fotos não puderam ser enviadas. Tente adicionar essas fotos novamente.",
+        );
+      }
+    } catch {
+      toast.error("Erro ao enviar as fotos. Tente novamente.");
+    } finally {
+      setIsUploading(false);
+    }
+  }
+
   function onSubmit(data: ExperienceInput) {
+    if (isBusy) return;
     const payload = {
       title: data.title,
       company: data.company,
       location: data.location,
       description: data.description ?? "",
+      // Keep text-only edits compatible with a database awaiting the gallery migration.
+      ...(data.images?.length || experiences.find((exp) => exp.id === editingId)?.images?.length
+        ? { images: data.images ?? [] }
+        : {}),
       from_date: toIsoDate(data.from_date) ?? "",
       to_date: data.is_current ? null : toIsoDate(data.to_date ?? ""),
       is_current: data.is_current ?? false,
@@ -290,14 +358,19 @@ export function ExperienceCard({ experiences: initial }: Props) {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-lg">Experiências</CardTitle>
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog
+          open={open}
+          onOpenChange={(next) => {
+            if (!isBusy) setOpen(next);
+          }}
+        >
           <DialogTrigger asChild>
             <Button size="sm" onClick={handleAdd}>
               <PlusIcon className="size-4" />
               Adicionar
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-md">
+          <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
             <DialogHeader>
               <DialogTitle>{editingId ? "Editar Experiência" : "Nova Experiência"}</DialogTitle>
             </DialogHeader>
@@ -325,6 +398,93 @@ export function ExperienceCard({ experiences: initial }: Props) {
                 <Label>Descrição</Label>
                 <Textarea {...register("description")} />
               </div>
+              <fieldset className="grid min-w-0 gap-3" disabled={isBusy}>
+                <legend className="mb-2 text-sm font-medium">Fotos</legend>
+                <p className="text-xs text-muted-foreground">
+                  Até {maxExperienceImages} fotos de 5 MB. As fotos aparecem nesta ordem no
+                  portfólio.
+                </p>
+                {images.map((image, index) => (
+                  <div
+                    key={image.url}
+                    className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-2"
+                  >
+                    <div className="relative size-12 overflow-hidden rounded-md bg-muted">
+                      <Image src={image.url} alt="" fill sizes="48px" className="object-cover" />
+                    </div>
+                    <Input
+                      aria-label={`Texto alternativo da foto ${index + 1}`}
+                      placeholder="Descreva a foto"
+                      maxLength={200}
+                      value={image.alt}
+                      onChange={(event) => {
+                        const alt = event.currentTarget.value;
+                        setValue(
+                          "images",
+                          images.map((item, i) => (i === index ? { ...item, alt } : item)),
+                        );
+                      }}
+                    />
+                    <div className="flex">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Mover foto ${index + 1} para cima`}
+                        disabled={index === 0}
+                        onClick={() => setValue("images", arrayMove(images, index, index - 1))}
+                      >
+                        <ArrowUpIcon className="size-3.5" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Mover foto ${index + 1} para baixo`}
+                        disabled={index === images.length - 1}
+                        onClick={() => setValue("images", arrayMove(images, index, index + 1))}
+                      >
+                        <ArrowDownIcon className="size-3.5" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Remover foto ${index + 1}`}
+                        onClick={() =>
+                          setValue(
+                            "images",
+                            images.filter((item) => item.url !== image.url),
+                          )
+                        }
+                      >
+                        <TrashIcon className="size-3.5" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+                {images.length < maxExperienceImages && (
+                  <Input
+                    aria-label="Adicionar fotos à experiência"
+                    type="file"
+                    accept={Array.from(imageExtensions.keys()).join(",")}
+                    multiple
+                    onChange={(event) => {
+                      const files = Array.from(event.currentTarget.files ?? []);
+                      event.currentTarget.value = "";
+                      void uploadImages(files);
+                    }}
+                  />
+                )}
+                {isUploading && (
+                  <p role="status" className="text-xs text-muted-foreground">
+                    Enviando fotos…
+                  </p>
+                )}
+                {errors.images?.message && (
+                  <p className="text-xs text-destructive">{errors.images.message}</p>
+                )}
+              </fieldset>
               <div className="grid grid-cols-2 gap-3">
                 <div className="grid gap-2">
                   <Label>Data início *</Label>
@@ -370,11 +530,11 @@ export function ExperienceCard({ experiences: initial }: Props) {
               </div>
               <DialogFooter>
                 <DialogClose asChild>
-                  <Button variant="outline" type="button">
+                  <Button variant="outline" type="button" disabled={isBusy}>
                     Cancelar
                   </Button>
                 </DialogClose>
-                <Button type="submit" disabled={isPending}>
+                <Button type="submit" disabled={isBusy}>
                   {isPending ? "Salvando..." : "Salvar"}
                 </Button>
               </DialogFooter>

@@ -1,5 +1,6 @@
 import { createClient as createBrowserClient } from "../client";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { ExperienceImage } from "@/lib/experience-images";
 
 export type Experience = {
   id: string;
@@ -7,6 +8,7 @@ export type Experience = {
   company: string;
   location: string;
   description: string;
+  images?: ExperienceImage[];
   from_date: string;
   to_date: string | null;
   is_current: boolean;

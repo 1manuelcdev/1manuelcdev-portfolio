@@ -1,71 +1,32 @@
-"use client";
-
 import Link from "next/link";
-import { Menu } from "lucide-react";
-import { useRef } from "react";
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ArrowUpRight } from "lucide-react";
+import { ThemeToggle } from "@/components/fragments/ThemeToggle";
 
-type HeaderProps = {
-  flags: Record<string, boolean>;
-};
-
-export function Header({ flags }: HeaderProps) {
-  const selectedSection = useRef<string | null>(null);
-  const links = [
-    ...(flags.experience ? [{ href: "#experience-section", label: "Experiência" }] : []),
-    ...(flags.projects ? [{ href: "#projects-section", label: "Projetos" }] : []),
-    { href: "#skills-section", label: "Habilidades" },
-    { href: "#about-section", label: "Sobre" },
-    { href: "#contact-section", label: "Contato" },
-  ];
-
+export function Header() {
   return (
-    <Sheet>
-      <header className="site-header">
-        <Link href="#top" className="wordmark" aria-label="1manuelc, início">
-          <span>1manuelc</span><b>&lt;</b>
-        </Link>
-        <nav className="site-nav" aria-label="Navegação principal">
-          {links.map((link, index) => (
-            <Link className={index === 0 ? "active" : undefined} href={link.href} key={link.href}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <SheetTrigger asChild>
-          <button type="button" className="menu-toggle" aria-label="Abrir menu">
-            <Menu size={24} aria-hidden="true" />
-          </button>
-        </SheetTrigger>
-      </header>
-      <SheetContent
-        side="right"
-        aria-describedby="mobile-menu-description"
-        onCloseAutoFocus={(event) => {
-          const sectionId = selectedSection.current;
-          if (!sectionId) return;
-
-          event.preventDefault();
-          selectedSection.current = null;
-          requestAnimationFrame(() => {
-            document.getElementById(sectionId)?.focus({ preventScroll: true });
-          });
-        }}
+    <header
+      className="mx-auto grid min-h-22 w-[min(100%-64px,1280px)] grid-cols-[1fr_auto] items-center gap-3
+        max-[850px]:min-h-19 max-[850px]:w-[min(100%-40px,680px)]
+        max-[600px]:min-h-18 max-[600px]:w-[min(100%-48px,480px)]
+        [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-3 [&_a]:focus-visible:outline-ring"
+    >
+      <Link
+        href="#top"
+        className="inline-flex items-baseline justify-self-start text-[22px] font-[650] tracking-[-1.4px] text-foreground max-[600px]:text-[19px]"
+        aria-label="1manuelc, início"
       >
-        <SheetHeader>
-          <SheetTitle>Navegação</SheetTitle>
-          <SheetDescription id="mobile-menu-description">Acesse as seções do portfólio.</SheetDescription>
-        </SheetHeader>
-        <nav className="sheet-nav" aria-label="Navegação mobile">
-          {links.map((link) => (
-            <SheetClose asChild key={link.href}>
-              <Link href={link.href} onClick={() => { selectedSection.current = link.href.slice(1); }}>
-                {link.label}
-              </Link>
-            </SheetClose>
-          ))}
-        </nav>
-      </SheetContent>
-    </Sheet>
+        <span>1manuelc</span>
+        <b className="font-bold tracking-[-1px] text-primary">&lt;</b>
+      </Link>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <Link
+          href="#contact-section"
+          className="inline-flex min-h-11 items-center gap-2 justify-self-end rounded-[.875rem] border border-border px-3.5 text-[13px] transition-colors duration-200 hover:border-accent hover:bg-card"
+        >
+          Contato <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+    </header>
   );
 }
