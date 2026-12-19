@@ -54,13 +54,9 @@ export default function BioPage() {
   return (
     <div
       id="bio-container"
-      style={{
-        backgroundImage:
-          "url('https://eefsvvxawvjdzjdhcbuf.supabase.co/storage/v1/object/public/1manuelcdev-portfolio-media/hero-v3.png')",
-      }}
-      className="min-h-dvh flex justify-center items-center bg-cover bg-right bg-no-repeat"
+      className="flex min-h-dvh items-center justify-center bg-background p-6 sm:p-8"
     >
-      <div className="max-w-xl md:max-w-3xl w-full flex flex-col md:flex-row justify-center items-center gap-8 md:gap-4">
+      <div className="flex w-full max-w-xl flex-col items-center justify-center gap-8 md:max-w-3xl md:flex-row md:gap-4">
         <div id="bio-infos" className="flex flex-col items-center justify-start gap-4">
           <Image
             className="w-40 rounded-full"
