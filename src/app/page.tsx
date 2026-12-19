@@ -71,7 +71,7 @@ export default async function Home() {
             id="about-section"
             tabIndex={-1}
           >
-            <h2 className="text-[22px] font-[550] tracking-[-.5px] text-white max-[600px]:text-[19px]">
+            <h2 className="text-[22px] font-[550] tracking-[-.5px] text-foreground max-[600px]:text-[19px]">
               Sobre mim
             </h2>
             <p className="max-w-[708px] text-[15px] leading-[1.75] text-foreground max-[600px]:text-sm">
@@ -86,15 +86,15 @@ export default async function Home() {
                 >
                   <Icon size={28} className="mb-1 text-[#6d73ff]" aria-hidden="true" />
                   <div className="flex w-full items-center justify-between gap-2.5">
-                    <h3 className="text-sm font-medium text-white">{title}</h3>
-                    <span className="text-xs whitespace-nowrap text-[#c6c6c6]">{label}</span>
+                    <h3 className="text-sm font-medium text-foreground">{title}</h3>
+                    <span className="text-xs whitespace-nowrap text-muted-foreground">{label}</span>
                   </div>
                   <p>{description}</p>
                 </article>
               ))}
             </div>
             <div
-              className="flex flex-wrap items-center gap-4 text-xs text-[#858bac]"
+              className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground"
               id="skills-section"
               tabIndex={-1}
             >
@@ -102,7 +102,7 @@ export default async function Home() {
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <span
-                    className="rounded-full border border-border px-[11px] py-[5px] text-[#dfe2f3]"
+                    className="rounded-full border border-border px-[11px] py-[5px] text-foreground"
                     key={skill}
                   >
                     {skill}

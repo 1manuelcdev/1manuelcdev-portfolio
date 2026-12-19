@@ -17,7 +17,7 @@ export function ContactSection({ content }: Props) {
       id="contact-section"
       tabIndex={-1}
     >
-      <h2 className="text-[22px] font-[550] tracking-[-.5px] text-white max-[600px]:text-[19px]">
+      <h2 className="text-[22px] font-[550] tracking-[-.5px] text-foreground max-[600px]:text-[19px]">
         Contato
       </h2>
       <p className="max-w-[708px] text-[15px] leading-[1.75] text-foreground max-[600px]:text-sm">
@@ -36,17 +36,17 @@ export function ContactSection({ content }: Props) {
 
           return (
             <Link
-              className="flex min-h-22 min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-5 text-card-foreground transition duration-200 hover:border-[#4e5a9c] hover:bg-[#1d1d22] motion-safe:hover:-translate-y-0.5 max-[600px]:min-h-20"
+              className="flex min-h-22 min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-5 text-card-foreground transition duration-200 hover:border-accent hover:bg-muted motion-safe:hover:-translate-y-0.5 max-[600px]:min-h-20"
               href={href}
               key={label}
               target="_blank"
               rel="noreferrer"
             >
-              <span className="grid size-6 shrink-0 place-items-center text-[22px] text-[#6d73ff]">
+              <span className="grid size-6 shrink-0 place-items-center text-[22px] text-accent">
                 <Icon aria-hidden="true" />
               </span>
               <span className="flex min-w-0 flex-col gap-1">
-                <span className="text-xs tracking-[.45px] text-[#858bac] uppercase">{label}</span>
+                <span className="text-xs tracking-[.45px] text-muted-foreground uppercase">{label}</span>
                 <span className="text-[13px] font-medium wrap-anywhere">{displayUrl}</span>
               </span>
             </Link>

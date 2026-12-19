@@ -143,11 +143,11 @@ export function ProjectsSection({ projects }: Props) {
         <div>
           <h2
             id="projects-heading"
-            className="text-[22px] font-[550] tracking-[-.5px] text-white max-[600px]:text-[19px]"
+            className="text-[22px] font-[550] tracking-[-.5px] text-foreground max-[600px]:text-[19px]"
           >
             Projetos
           </h2>
-          <p className="mt-2.5 text-[13px] leading-relaxed text-[#858bac]">
+          <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground">
             Alguns trabalhos que transformam ideias em experiências digitais.
           </p>
         </div>
@@ -155,7 +155,7 @@ export function ProjectsSection({ projects }: Props) {
           href="https://github.com/1manuelcdev"
           target="_blank"
           rel="noreferrer"
-          className="shrink-0 text-[13px] text-[#a9b6ff] hover:text-white"
+          className="shrink-0 text-[13px] text-accent hover:text-foreground"
         >
           Ver GitHub <span aria-hidden="true">↗</span>
         </Link>

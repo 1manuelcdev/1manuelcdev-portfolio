@@ -19,7 +19,7 @@ export function ExperienceSection({ experiences }: Props) {
     >
       <h2
         id="experience-heading"
-        className="text-[22px] font-[550] tracking-[-.5px] text-white max-[600px]:text-[19px]"
+        className="text-[22px] font-[550] tracking-[-.5px] text-foreground max-[600px]:text-[19px]"
       >
         Experiência Profissional
       </h2>

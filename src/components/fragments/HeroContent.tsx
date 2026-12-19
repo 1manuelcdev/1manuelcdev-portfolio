@@ -8,7 +8,7 @@ type Props = { content: HeroContentType; showProjects: boolean };
 const action = `inline-flex min-h-12 items-center justify-center gap-2 rounded-[.875rem] px-[1.125rem]
   text-[.9375rem] transition duration-200 motion-safe:hover:-translate-y-px
   focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring max-[600px]:w-full`;
-const primaryAction = "bg-primary text-primary-foreground hover:bg-[#4262ff]";
+const primaryAction = "bg-primary text-primary-foreground hover:bg-primary/90";
 
 export function HeroContent({ content, showProjects }: Props) {
   return (
@@ -52,7 +52,7 @@ export function HeroContent({ content, showProjects }: Props) {
           />
           Aberto a novas oportunidades
         </span>
-        <span className="inline-flex items-center justify-center gap-2 text-[#858bac]">
+        <span className="inline-flex items-center justify-center gap-2 text-muted-foreground">
           <MapPin size={16} aria-hidden="true" />
           Brasil, Remoto
         </span>
